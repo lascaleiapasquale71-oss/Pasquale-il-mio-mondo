@@ -1,1 +1,244 @@
 
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#111">
+<title>PASQUALE - IL MIO MONDO</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:white;font-family:Arial,sans-serif}
+header{padding:27px 20px;background:#191919;border-bottom:1px solid #c9a34e}
+header h1{margin:0;color:#d8b45b;letter-spacing:4px}
+header p{color:#aaa;font-size:12px}
+main{max-width:750px;margin:auto;padding:20px;padding-bottom:50px}
+.gold{color:#d8b45b}
+.welcome{padding:23px;background:#211e18;border:1px solid #80652f;border-radius:15px}
+.welcome p{color:#bbb}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+.card{background:#1d1d1d;border:1px solid #49402d;border-radius:13px;padding:17px;cursor:pointer}
+.symbol{font-size:27px;color:#d8b45b}
+.card h3{margin:10px 0 5px}
+.card p{color:#999;font-size:12px;margin:0}
+button{background:#d8b45b;color:#111;border:0;border-radius:8px;padding:12px;font-weight:bold;cursor:pointer}
+input,textarea,select{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #49412f;border-radius:8px;background:#222;color:white;font-size:15px}
+label{color:#d8b45b;font-size:13px}
+.hidden{display:none}
+.back{background:#333;color:white;margin-bottom:15px}
+.item{background:#222;border-radius:9px;padding:13px;margin:10px 0;display:flex;justify-content:space-between;gap:10px;overflow-wrap:anywhere}
+.delete{background:#622d2d;color:white;padding:8px}
+footer{padding:20px;text-align:center;color:#888;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+<h1>PASQUALE</h1>
+<p>IL MIO MONDO · IL TUO SPAZIO PERSONALE</p>
+</header>
+<main>
+<section id="home">
+<div class="welcome">
+<h2>Benvenuto nel tuo mondo</h2>
+<p>Organizza le tue giornate, gestisci i tuoi soldi e tieni tutto sotto controllo.</p>
+<strong class="gold">PERSONAL DASHBOARD</strong>
+</div>
+<h2>I tuoi spazi</h2>
+<div class="grid">
+<div class="card" onclick="openPage('wallet')"><div class="symbol">€</div><h3>Portafoglio</h3><p>Entrate e uscite</p></div>
+<div class="card" onclick="openPage('agenda')"><div class="symbol">▦</div><h3>Agenda</h3><p>Appuntamenti ed eventi</p></div>
+<div class="card" onclick="openPage('notes')"><div class="symbol">✎</div><h3>Note</h3><p>I tuoi appunti</p></div>
+<div class="card" onclick="openPage('docs')"><div class="symbol">▤</div><h3>Documenti</h3><p>Archivio personale</p></div>
+<div class="card" onclick="openPage('goals')"><div class="symbol">◎</div><h3>Obiettivi</h3><p>I tuoi progetti</p></div>
+<div class="card" onclick="openPage('profile')"><div class="symbol">♙</div><h3>Profilo</h3><p>Impostazioni</p></div>
+</div>
+</
+<section id="wallet" class="hidden">
+<button class="back" onclick="home()">← Indietro</button>
+<h2 class="gold">Portafoglio</h2>
+<h3>Saldo: <span id="balance">0,00 €</span></h3>
+<label>Descrizione</label>
+<input id="wdesc" placeholder="Es. Stipendio">
+<label>Importo (€)</label>
+<input id="wamount" type="number" step="0.01">
+<label>Tipo</label>
+<select id="wtype">
+<option value="in">Entrata</option>
+<option value="out">Uscita</option>
+</select>
+<button onclick="add('wallet')">Aggiungi movimento</button>
+<div id="walletlist"></div>
+</section>
+
+<section id="agenda" class="hidden">
+<button class="back" onclick="home()">← Indietro</button>
+<h2 class="gold">Agenda</h2>
+<label>Appuntamento</label>
+<input id="adesc" placeholder="Cosa devi fare?">
+<label>Data</label>
+<input id="adate" type="date">
+<button onclick="add('agenda')">Aggiungi appuntamento</button>
+<div id="agendalist"></div>
+</section>
+
+<section id="notes" class="hidden">
+<button class="back" onclick="home()">← Indietro</button>
+<h2 class="gold">Le mie note</h2>
+<label>Titolo</label>
+<input id="ntitle" placeholder="Titolo">
+<label>Testo</label>
+<textarea id="ntext" rows="5" placeholder="Scrivi qui..."></textarea>
+<button onclick="add('notes')">Salva nota</button>
+<div id="noteslist"></div>
+</section>
+
+<section id="docs" class="hidden">
+<button class="back" onclick="home()">← Indietro</button>
+<h2 class="gold">Documenti</h2>
+<input type="file" id="docfile">
+<button onclick="add('docs')">Aggiungi documento</button>
+<div id="docslist"></div>
+</section>
+
+<section id="goals" class="hidden">
+<button class="back" onclick="home()">← Indietro</button>
+<h2 class="gold">I miei obiettivi</h2>
+<input id="gdesc" placeholder="Scrivi un obiettivo">
+<button onclick="add('goals')">Aggiungi obiettivo</button>
+<div id="goalslist"></div>
+</section>
+
+<section id="profile" class="hidden">
+<button class="back" onclick="home()">← Indietro</button>
+<h2 class="gold">Il mio profilo</h2>
+<label>Nome</label>
+<input id="pname" value="Pasquale">
+<button onclick="localStorage.setItem('pm_name',document.getElementById('pname').value);alert('Profilo salvato!')">Salva profilo</button>
+</section>
+</main>
+<footer>© PASQUALE · IL MIO MONDO</
+<script>
+const keys=['wallet','agenda','notes','docs','goals'];
+let data={};
+
+keys.forEach(k=>{
+try{
+data[k]=JSON.parse(localStorage.getItem('pm_'+k))||[];
+}catch(e){data[k]=[]}
+});
+
+function openPage(id){
+document.getElementById('home').classList.add('hidden');
+keys.concat(['profile']).forEach(k=>{
+document.getElementById(k).classList.add('hidden');
+});
+document.getElementById(id).classList.remove('hidden');
+if(keys.includes(id))render(id);
+}
+
+function home(){
+document.getElementById('home').classList.remove('hidden');
+keys.concat(['profile']).forEach(k=>{
+document.getElementById(k).classList.add('hidden');
+});
+}
+
+function add(k){
+let item={};
+
+if(k==='wallet'){
+let amount=Number(document.getElementById('wamount').value);
+let desc=document.getElementById('wdesc').value.trim();
+if(!desc||amount<=0)return alert('Inserisci descrizione e importo valido');
+item={desc,amount,type:document.getElementById('wtype').value};
+document.getElementById('wdesc').value='';
+document.getElementById('wamount').value='';
+}
+
+if(k==='agenda'){
+let desc=document.getElementById('adesc').value.trim();
+let date=document.getElementById('adate').value;
+if(!desc||!date)return alert('Inserisci appuntamento e data');
+item={desc,date};
+document.getElementById('adesc').value='';
+}
+
+if(k==='notes'){
+let title=document.getElementById('ntitle').value.trim();
+let text=document.getElementById('ntext').value.trim();
+if(!title||!text)return alert('Completa titolo e testo');
+item={title,text};
+document.getElementById('ntitle').value='';
+document.getElementById('ntext').value='';
+}
+
+if(k==='docs'){
+let f=document.getElementById('docfile').files[0];
+if(!f)return alert('Seleziona un documento');
+item={desc:f.name};
+document.getElementById('docfile').value='';
+}
+
+if(k==='goals'){
+let desc=document.getElementById('gdesc').value.trim();
+if(!desc)return alert('Scrivi un obiettivo');
+item={desc};
+document.getElementById('gdesc').value='';
+}
+
+data[k].push(item);
+localStorage.setItem('pm_'+k,JSON.stringify(data[k]));
+render(k);
+}
+
+function remove(k,i){
+data[k].splice(i,1);
+localStorage.setItem('pm_'+k,JSON.stringify(data[k]));
+render(k);
+}
+
+function render(k){
+let el=document.getElementById(k+'list');
+el.innerHTML='';
+
+if(k==='wallet'){
+let balance=data[k].reduce((s,x)=>s+(x.type==='in'?x.amount:-x.amount),0);
+document.getElementById('balance').textContent=
+balance.toLocaleString('it-IT',{style:'currency',currency:'EUR'});
+}
+
+data[k].forEach((x,i)=>{
+let div=document.createElement('div');
+div.className='item';
+let span=document.createElement('span');
+
+if(k==='wallet')
+span.textContent=x.desc+' · '+(x.type==='in'?'+':'-')+x.amount.toFixed(2)+' €';
+
+if(k==='agenda')
+span.textContent=x.date+' · '+x.desc;
+
+if(k==='notes')
+span.textContent=x.title+' — '+x.text;
+
+if(k==='docs')
+span.textContent=x.desc;
+
+if(k==='goals')
+span.textContent=x.desc;
+
+let del=document.createElement('button');
+del.className='delete';
+del.textContent='Elimina';
+del.onclick=()=>remove(k,i);
+
+div.append(span,del);
+el.append(div);
+});
+
+if(!data[k].length)
+el.textContent='Ancora nessun elemento.';
+}
+</script>
+</body>
+</html>
